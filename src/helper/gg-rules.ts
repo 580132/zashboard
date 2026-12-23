@@ -25,18 +25,30 @@ const readJson = async (res: Response) => {
   }
 }
 
-export const listGgRules = async (): Promise<GgRuleFile[]> => {
+export type GgRuleMatch = { tag: string; entry: string }
+
+// Lists the editable rule files and, when a domain is given, the files whose
+// domain_suffix entries already cover it.
+export const fetchGgRules = async (domain?: string) => {
   const api = resolvedGgRulesApi()
   if (!api) throw new Error('GG API address is not set')
 
-  const res = await fetch(`${api}?token=${encodeURIComponent(ggRulesToken.value || '')}`, {
-    cache: 'no-store',
-  })
+  const params = new URLSearchParams({ token: ggRulesToken.value || '' })
+  if (domain) params.set('domain', domain)
+  const res = await fetch(`${api}?${params.toString()}`, { cache: 'no-store' })
   const data = await readJson(res)
   if (!res.ok || !data?.ok) throw new Error(data?.error || `HTTP ${res.status}`)
 
-  return (data.rules ?? []) as GgRuleFile[]
+  return {
+    files: (data.rules ?? []) as GgRuleFile[],
+    matches: (data.matches ?? []) as GgRuleMatch[],
+  }
 }
+
+export const listGgRules = async (): Promise<GgRuleFile[]> => (await fetchGgRules()).files
+
+export const lookupGgRules = async (domain: string): Promise<GgRuleMatch[]> =>
+  (await fetchGgRules(domain)).matches
 
 export const addGgRule = async (tag: string, domain: string): Promise<{ added: boolean }> => {
   const api = resolvedGgRulesApi()

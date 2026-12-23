@@ -105,3 +105,9 @@
 .settings-dependent-item {
   @apply bg-base-200/25 pl-7;
 }
+
+/* A dialog that can be opened from inside another one (both teleport to
+   #app-content and the .modal z-index ties, so DOM order would decide). */
+.modal.modal-above {
+  z-index: 1000;
+}

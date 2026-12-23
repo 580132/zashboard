@@ -818,6 +818,7 @@ const en = {
   addToRuleFailed: 'Failed to add to rule: {error}',
   addToRuleAdded: 'Added {domain} to {tag}',
   addToRuleAlready: '{domain} is already covered by {tag}',
+  addToRuleMatched: 'In custom rule: {tags}',
   addToRuleLoading: 'Loading...',
 }
 

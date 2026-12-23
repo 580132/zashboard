@@ -802,6 +802,7 @@ const zhTW: LANG_MESSAGE = {
   addToRuleFailed: '加入規則失敗：{error}',
   addToRuleAdded: '已將 {domain} 加入 {tag}',
   addToRuleAlready: '{domain} 已被 {tag} 涵蓋',
+  addToRuleMatched: '已加入規則：{tags}',
   addToRuleLoading: '載入中…',
 }
 

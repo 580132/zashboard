@@ -9,7 +9,7 @@
         v-show="isOpen"
         ref="backdropRef"
         class="modal"
-        :class="{ 'modal-open': isPresenting }"
+        :class="[{ 'modal-open': isPresenting }, wrapperClass]"
         :style="backdropSwipeStyle"
         role="dialog"
         aria-modal="true"
@@ -88,6 +88,7 @@ const isOpen = defineModel<boolean>()
 defineProps<{
   noPadding?: boolean
   boxClass?: string
+  wrapperClass?: string
   title?: string
 }>()
 const emits = defineEmits<{

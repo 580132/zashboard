@@ -822,6 +822,7 @@ const ru: LANG_MESSAGE = {
   addToRuleFailed: 'Не удалось добавить в правило: {error}',
   addToRuleAdded: '{domain} добавлен в {tag}',
   addToRuleAlready: '{domain} уже покрыт правилом {tag}',
+  addToRuleMatched: 'В пользовательском правиле: {tags}',
   addToRuleLoading: 'Загрузка...',
 }
 

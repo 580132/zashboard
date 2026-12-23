@@ -34,11 +34,18 @@
       >
         <div
           v-if="addRuleHost"
-          class="flex justify-end"
+          class="flex items-center justify-between gap-2"
         >
+          <div
+            v-if="matchedRuleTags"
+            class="text-primary text-xs break-all"
+          >
+            {{ $t('addToRuleMatched', { tags: matchedRuleTags }) }}
+          </div>
+          <span v-else />
           <button
             type="button"
-            class="btn btn-xs btn-primary"
+            class="btn btn-xs btn-primary shrink-0"
             @click="openRuleDialog"
           >
             <FunnelIcon class="h-3.5 w-3.5" />
@@ -188,8 +195,8 @@
 import { getIPInfo, type IPInfo } from '@/api/geoip'
 import { can } from '@/assembly/backend'
 import { getConnectionDisplayValue } from '@/assembly/connections'
-import { openAddToRuleDialog } from '@/helper/add-to-rule-dialog'
-import { getRuleHostname } from '@/helper/gg-rules'
+import { addToRuleRuleAddedTick, openAddToRuleDialog } from '@/helper/add-to-rule-dialog'
+import { getRuleHostname, lookupGgRules, type GgRuleMatch } from '@/helper/gg-rules'
 import { fetchDaeFlow } from '@/assembly/dae'
 import { proxyMap } from '@/assembly/proxies'
 import DialogWrapper from '@/components/common/DialogWrapper.vue'
@@ -269,9 +276,30 @@ const destinationIP = computed(() =>
 )
 const sourceIP = computed(() => (infoConn.value ? getConnectionSourceIP(infoConn.value) : ''))
 const addRuleHost = computed(() => (infoConn.value ? getRuleHostname(infoConn.value) : ''))
+const ruleMatches = ref<GgRuleMatch[]>([])
+const matchedRuleTags = computed(() => ruleMatches.value.map((match) => match.tag).join(', '))
 const openRuleDialog = () => {
   if (infoConn.value) openAddToRuleDialog(infoConn.value)
 }
+
+// Show which custom rule file already covers the opened connection's domain.
+watch(
+  [connectionDetailModalShow, infoConn, addToRuleRuleAddedTick],
+  ([show, conn]) => {
+    ruleMatches.value = []
+    if (!show || !conn) return
+
+    const host = getRuleHostname(conn)
+    if (!host) return
+
+    lookupGgRules(host)
+      .then((matches) => {
+        if (infoConn.value === conn) ruleMatches.value = matches
+      })
+      .catch(() => {})
+  },
+  { immediate: true },
+)
 const isValidDestinationIP = computed(
   () => !!destinationIP.value && ipaddr.isValid(destinationIP.value),
 )

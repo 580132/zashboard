@@ -4,6 +4,7 @@
     :model-value="visible"
     :title="$t('addToRule')"
     box-class="max-w-lg"
+    wrapper-class="modal-above"
     @update:model-value="handleVisible"
   >
     <div
@@ -106,7 +107,11 @@
 
 <script setup lang="ts">
 import DialogWrapper from '@/components/common/DialogWrapper.vue'
-import { closeAddToRuleDialog, addToRuleDialogState } from '@/helper/add-to-rule-dialog'
+import {
+  addToRuleDialogState,
+  closeAddToRuleDialog,
+  notifyAddToRuleSaved,
+} from '@/helper/add-to-rule-dialog'
 import {
   addGgRule,
   defaultGgRulesApi,
@@ -205,6 +210,7 @@ const submit = async () => {
   try {
     const result = await addGgRule(selectedTag.value, hostname.value)
     ggRulesLastTag.value = selectedTag.value
+    notifyAddToRuleSaved()
     const params = { domain: hostname.value, tag: selectedTag.value }
     closeAddToRuleDialog()
 
