@@ -18,6 +18,7 @@ import {
   showUpgradeCoreModal,
 } from '@/helper/backend-actions'
 import ConfirmDialogHost from './components/common/ConfirmDialogHost.vue'
+import AddToRuleDialog from './components/connections/AddToRuleDialog.vue'
 import { useKeyboard } from './composables/use-keyboard'
 import { EMOJIS, FONTS } from './constant'
 import {
@@ -144,6 +145,7 @@ useKeyboard()
     <UpdateConfigModal v-model="showUpdateConfigModal" />
     <DaeConfigModal v-model="showDaeConfigModal" />
     <ConfirmDialogHost />
+    <AddToRuleDialog />
     <div
       ref="toast"
       class="app-toast-region"

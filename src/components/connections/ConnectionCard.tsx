@@ -12,7 +12,10 @@ import {
   PROXY_CHAIN_DIRECTION,
 } from '@/constant'
 import { getConnectionChains, getConnectionSmartBlock } from '@/helper'
+import { openAddToRuleDialog } from '@/helper/add-to-rule-dialog'
+import { getRuleHostname } from '@/helper/gg-rules'
 import { notifyRequestError } from '@/helper/request-error'
+import { i18n } from '@/i18n'
 import {
   connectionFilter,
   connectionTabShow,
@@ -27,6 +30,7 @@ import {
   ArrowRightCircleIcon,
   ArrowUpIcon,
   ArrowUpTrayIcon,
+  FunnelIcon,
   NoSymbolIcon,
   XMarkIcon,
 } from '@heroicons/vue/24/outline'
@@ -200,40 +204,55 @@ export default defineComponent<{
           </div>
         ),
         [CONNECTIONS_TABLE_ACCESSOR_KEY.Close]: () => {
-          if (!can('connectionsClose')) return <div></div>
+          const closed = isClosedConnection(conn)
+          const buttons: JSX.Element[] = []
 
-          const closeButton = (
-            <button
-              class="btn btn-circle btn-xs"
-              onClick={(e) => {
-                e.stopPropagation()
-                disconnectById(conn.id).catch(notifyRequestError)
-              }}
-            >
-              <XMarkIcon class="h-4 w-4" />
-            </button>
-          )
+          if (!closed && getRuleHostname(conn)) {
+            buttons.push(
+              <button
+                class="btn btn-circle btn-xs"
+                title={i18n.global.t('addToRule')}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  openAddToRuleDialog(conn)
+                }}
+              >
+                <FunnelIcon class="h-4 w-4" />
+              </button>,
+            )
+          }
 
-          if (getConnectionSmartBlock(conn) === 'normal') {
-            const degradeButton = (
+          if (!closed && can('connectionsClose')) {
+            if (getConnectionSmartBlock(conn) === 'normal') {
+              buttons.push(
+                <button
+                  class="btn btn-circle btn-xs"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    blockConnectionById(conn.id).catch(notifyRequestError)
+                  }}
+                >
+                  <NoSymbolIcon class="h-4 w-4" />
+                </button>,
+              )
+            }
+
+            buttons.push(
               <button
                 class="btn btn-circle btn-xs"
                 onClick={(e) => {
                   e.stopPropagation()
-                  blockConnectionById(conn.id).catch(notifyRequestError)
+                  disconnectById(conn.id).catch(notifyRequestError)
                 }}
               >
-                <NoSymbolIcon class="h-4 w-4" />
-              </button>
-            )
-            return (
-              <div class="flex gap-1">
-                {degradeButton}
-                {closeButton}
-              </div>
+                <XMarkIcon class="h-4 w-4" />
+              </button>,
             )
           }
-          return closeButton
+
+          if (!buttons.length) return <div></div>
+
+          return <div class="flex gap-1">{buttons}</div>
         },
       }
       const isClosed = isClosedConnection(conn)

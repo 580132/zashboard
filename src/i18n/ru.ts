@@ -810,6 +810,19 @@ const ru: LANG_MESSAGE = {
   daeGeneration: 'Поколение',
   daeConfigRevision: 'Ревизия конфигурации',
   daeMissingInputs: 'Не хватает данных',
+  addToRule: 'Добавить в правило',
+  addToRuleSelectFile: 'Файл правил',
+  addToRuleSettings: 'Настройки API GG',
+  addToRuleApiUrl: 'URL API',
+  addToRuleToken: 'Токен',
+  addToRuleNoDomain:
+    'У этого соединения нет доменного имени, его нельзя добавить в доменное правило.',
+  addToRuleEmpty: 'API GG не вернул доступных файлов правил.',
+  addToRuleLoadFailed: 'Не удалось загрузить файлы правил: {error}',
+  addToRuleFailed: 'Не удалось добавить в правило: {error}',
+  addToRuleAdded: '{domain} добавлен в {tag}',
+  addToRuleAlready: '{domain} уже покрыт правилом {tag}',
+  addToRuleLoading: 'Загрузка...',
 }
 
 export default ru

@@ -791,6 +791,18 @@ const zh: LANG_MESSAGE = {
   daeGeneration: '配置代次',
   daeConfigRevision: '配置版本',
   daeMissingInputs: '缺失输入',
+  addToRule: '加入规则',
+  addToRuleSelectFile: '规则文件',
+  addToRuleSettings: 'GG 接口设置',
+  addToRuleApiUrl: '接口地址',
+  addToRuleToken: '令牌',
+  addToRuleNoDomain: '当前连接没有域名，无法加入域名规则',
+  addToRuleEmpty: 'GG 接口没有返回可编辑的规则文件',
+  addToRuleLoadFailed: '加载规则文件失败：{error}',
+  addToRuleFailed: '加入规则失败：{error}',
+  addToRuleAdded: '已把 {domain} 加入 {tag}',
+  addToRuleAlready: '{domain} 已被 {tag} 覆盖',
+  addToRuleLoading: '加载中…',
 }
 
 export default zh

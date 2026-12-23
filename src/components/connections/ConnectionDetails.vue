@@ -32,6 +32,19 @@
         v-if="activeTab === 'overview'"
         class="flex flex-1 flex-col gap-3 overflow-y-auto p-4"
       >
+        <div
+          v-if="addRuleHost"
+          class="flex justify-end"
+        >
+          <button
+            type="button"
+            class="btn btn-xs btn-primary"
+            @click="openRuleDialog"
+          >
+            <FunnelIcon class="h-3.5 w-3.5" />
+            {{ $t('addToRule') }}
+          </button>
+        </div>
         <template
           v-for="section in sections"
           :key="section.id"
@@ -175,6 +188,8 @@
 import { getIPInfo, type IPInfo } from '@/api/geoip'
 import { can } from '@/assembly/backend'
 import { getConnectionDisplayValue } from '@/assembly/connections'
+import { openAddToRuleDialog } from '@/helper/add-to-rule-dialog'
+import { getRuleHostname } from '@/helper/gg-rules'
 import { fetchDaeFlow } from '@/assembly/dae'
 import { proxyMap } from '@/assembly/proxies'
 import DialogWrapper from '@/components/common/DialogWrapper.vue'
@@ -190,6 +205,7 @@ import { PROXIES_PARENT_CLASS } from '@/helper/utils'
 import { proxyChainDirection } from '@/store/settings'
 import {
   ArrowRightCircleIcon,
+  FunnelIcon,
   MapPinIcon,
   PencilSquareIcon,
   ServerIcon,
@@ -252,6 +268,10 @@ const destinationIP = computed(() =>
   infoConn.value ? getDestinationFromConnection(infoConn.value) : undefined,
 )
 const sourceIP = computed(() => (infoConn.value ? getConnectionSourceIP(infoConn.value) : ''))
+const addRuleHost = computed(() => (infoConn.value ? getRuleHostname(infoConn.value) : ''))
+const openRuleDialog = () => {
+  if (infoConn.value) openAddToRuleDialog(infoConn.value)
+}
 const isValidDestinationIP = computed(
   () => !!destinationIP.value && ipaddr.isValid(destinationIP.value),
 )

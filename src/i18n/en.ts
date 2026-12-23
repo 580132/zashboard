@@ -807,6 +807,18 @@ const en = {
   daeGeneration: 'Generation',
   daeConfigRevision: 'Config revision',
   daeMissingInputs: 'Missing inputs',
+  addToRule: 'Add to rule',
+  addToRuleSelectFile: 'Rule file',
+  addToRuleSettings: 'GG API settings',
+  addToRuleApiUrl: 'API URL',
+  addToRuleToken: 'Token',
+  addToRuleNoDomain: 'This connection has no domain name, so it cannot be added to a domain rule.',
+  addToRuleEmpty: 'The GG API returned no editable rule files.',
+  addToRuleLoadFailed: 'Failed to load rule files: {error}',
+  addToRuleFailed: 'Failed to add to rule: {error}',
+  addToRuleAdded: 'Added {domain} to {tag}',
+  addToRuleAlready: '{domain} is already covered by {tag}',
+  addToRuleLoading: 'Loading...',
 }
 
 export type LANG_MESSAGE = typeof en

@@ -791,6 +791,18 @@ const zhTW: LANG_MESSAGE = {
   daeGeneration: '設定代次',
   daeConfigRevision: '設定版本',
   daeMissingInputs: '缺少輸入',
+  addToRule: '加入規則',
+  addToRuleSelectFile: '規則檔案',
+  addToRuleSettings: 'GG 介面設定',
+  addToRuleApiUrl: '介面位址',
+  addToRuleToken: '權杖',
+  addToRuleNoDomain: '目前連線沒有網域名稱，無法加入網域規則',
+  addToRuleEmpty: 'GG 介面沒有回傳可編輯的規則檔案',
+  addToRuleLoadFailed: '載入規則檔案失敗：{error}',
+  addToRuleFailed: '加入規則失敗：{error}',
+  addToRuleAdded: '已將 {domain} 加入 {tag}',
+  addToRuleAlready: '{domain} 已被 {tag} 涵蓋',
+  addToRuleLoading: '載入中…',
 }
 
 export default zhTW

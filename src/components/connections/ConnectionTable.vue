@@ -239,6 +239,8 @@ import {
   getConnectionUpload,
 } from '@/helper'
 import { backgroundImage } from '@/helper/indexeddb'
+import { openAddToRuleDialog } from '@/helper/add-to-rule-dialog'
+import { getRuleHostname } from '@/helper/gg-rules'
 import { showNotification } from '@/helper/notification'
 import { notifyRequestError } from '@/helper/request-error'
 import { useStorage } from '@/composables/use-storage'
@@ -263,6 +265,7 @@ import {
   ArrowRightCircleIcon,
   ArrowUpCircleIcon,
   CircleStackIcon,
+  FunnelIcon,
   MagnifyingGlassMinusIcon,
   MagnifyingGlassPlusIcon,
   MapPinIcon,
@@ -338,51 +341,76 @@ const columnDefinitions: ColumnDef<Connection>[] = [
     enableSorting: false,
     id: CONNECTIONS_TABLE_ACCESSOR_KEY.Close,
     cell: ({ row }) => {
-      if (isClosedConnection(row.original) || !can('connectionsClose')) {
+      const connection = row.original
+      const closed = isClosedConnection(connection)
+      const buttons: VNode[] = []
+
+      if (!closed && getRuleHostname(connection)) {
+        buttons.push(
+          h(
+            'button',
+            {
+              class: 'btn btn-xs btn-circle',
+              title: t('addToRule'),
+              onClick: (e) => {
+                e.stopPropagation()
+                openAddToRuleDialog(connection)
+              },
+            },
+            [
+              h(FunnelIcon, {
+                class: 'h-4 w-4',
+              }),
+            ],
+          ),
+        )
+      }
+
+      if (!closed && can('connectionsClose')) {
+        buttons.push(
+          h(
+            'button',
+            {
+              class: 'btn btn-xs btn-circle',
+              onClick: (e) => {
+                e.stopPropagation()
+                disconnectById(connection.id).catch(notifyRequestError)
+              },
+            },
+            [
+              h(XMarkIcon, {
+                class: 'h-4 w-4',
+              }),
+            ],
+          ),
+        )
+
+        if (getConnectionSmartBlock(connection) === 'normal') {
+          buttons.push(
+            h(
+              'button',
+              {
+                class: 'btn btn-xs btn-circle',
+                onClick: (e) => {
+                  e.stopPropagation()
+                  blockConnectionById(connection.id).catch(notifyRequestError)
+                },
+              },
+              [
+                h(NoSymbolIcon, {
+                  class: 'h-4 w-4',
+                }),
+              ],
+            ),
+          )
+        }
+      }
+
+      if (!buttons.length) {
         return null
       }
 
-      const closeButton = h(
-        'button',
-        {
-          class: 'btn btn-xs btn-circle',
-          onClick: (e) => {
-            const connection = row.original
-
-            e.stopPropagation()
-            disconnectById(connection.id).catch(notifyRequestError)
-          },
-        },
-        [
-          h(XMarkIcon, {
-            class: 'h-4 w-4',
-          }),
-        ],
-      )
-
-      if (getConnectionSmartBlock(row.original) === 'normal') {
-        const degradeButton = h(
-          'button',
-          {
-            class: 'btn btn-xs btn-circle',
-            onClick: (e) => {
-              const connection = row.original
-
-              e.stopPropagation()
-              blockConnectionById(connection.id).catch(notifyRequestError)
-            },
-          },
-          [
-            h(NoSymbolIcon, {
-              class: 'h-4 w-4',
-            }),
-          ],
-        )
-
-        return h('div', { class: 'flex gap-1' }, [closeButton, degradeButton])
-      }
-
-      return closeButton
+      return h('div', { class: 'flex gap-1' }, buttons)
     },
   },
   {
