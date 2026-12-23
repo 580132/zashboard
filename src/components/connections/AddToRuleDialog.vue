@@ -1,5 +1,6 @@
 <template>
   <DialogWrapper
+    v-if="isReady"
     :model-value="visible"
     :title="$t('addToRule')"
     box-class="max-w-lg"
@@ -119,10 +120,17 @@ import {
 } from '@/helper/gg-rules'
 import { showNotification } from '@/helper/notification'
 import { getRequestErrorMessage } from '@/helper/request-error'
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
+
+// DialogWrapper teleports to #app-content, the App root element, which is not in
+// the document yet during the first render, so mount the dialog right after.
+const isReady = ref(false)
+onMounted(() => {
+  isReady.value = true
+})
 
 const state = computed(() => addToRuleDialogState.value)
 const hostname = computed(() => (state.value ? getRuleHostname(state.value.connection) : ''))
